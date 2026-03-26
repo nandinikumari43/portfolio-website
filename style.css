@@ -306,7 +306,7 @@ body {
 }
 
 .contact-form {
-    background: saddlebrown;
+    background: white;
     padding: 3rem;
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.1);
@@ -333,7 +333,7 @@ body {
 .form-group textarea:focus {
     outline: none;
     border-color: #8B4513;
-    background: brown;
+    background: white;
     box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
 }
 
@@ -384,13 +384,13 @@ body {
 
 /* Animations */
 .fade-in {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(30px);
     animation: fadeInUp 0.8s ease forwards;
 }
 
 .fade-in-up {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(50px);
     animation: fadeInUp 1s ease forwards;
 }
@@ -454,4 +454,7 @@ body {
 html {
     scroll-behavior: smooth;
 }
-
+.contact-form button {
+    display: block;
+    margin-top: 20px;
+}

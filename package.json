@@ -1,0 +1,33 @@
+{
+  "name": "portfolio-contact-db",
+  "version": "1.0.0",
+  "description": "Portfolio with SQLite contact form database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nandinikumari43/your-repo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nandinikumari43/your-repo/issues"
+  },
+  "homepage": "https://github.com/nandinikumari43/your-repo#readme"
+}

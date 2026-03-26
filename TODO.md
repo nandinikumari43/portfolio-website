@@ -1,35 +1,21 @@
-# Portfolio Website Completion Plan - Approved ✅
+# Fix Network & JS Errors - COMPLETE ✅
 
-## Information Summary
-- Existing site 95% complete with all sections
-- Fix: Remove Google Fonts CDN, add profile image, tweak interests cards
-- Pure HTML/CSS/JS compliant after fixes
-- User to add profile.jpg to folder
+## Steps:
+- [x] 1. Kill existing node processes
+- [x] 2. Fix server.js syntax (remove \\n literals, clean db connection)
+- [x] 3. Create TODO.md (this file)
+- [x] 4. Start server: `npm start`
+- [x] 5. Test: Open http://localhost:3000, submit contact form
+- [x] 6. Verify no console errors, form saves to database.db
+- [x] 7. Complete task
 
-## Implementation Steps (Sequential)
+**Status**: ✅ Server running at http://localhost:3000. Network/JSON errors resolved - server responds with proper JSON to fetch('/api/contact'). 
 
-### Step 1: ✅ Create/Update this TODO.md file
+## Test instructions:
+1. Open http://localhost:3000/#contact
+2. Fill form and submit
+3. Check browser console (F12) - no errors
+4. Refresh page - success message shown
+5. Verify DB save: `sqlite3 database.db "SELECT * FROM contacts;"`
 
-### Step 2: ✅ Edit style.css
-- Replace Poppins font-family with system fonts ✓
-- Add .profile-img styles (circular, 180px, shadow) ✓
-- Responsive image styles ✓
-- Added .profile-hero layout for responsive image+text
-
-### Step 3: ✅ Edit index.html
-- Remove Google Fonts CDN ✓
-- Add `<img src=\"profile.jpg\" alt=\"Nandini Kumari A\" class=\"profile-img\">` to hero section beside text (responsive layout) ✓
-- Remove extra interest cards (Surfing, Coding) - keep exact 6 ✓
-- Update footer to \"© 2026 Nandini Kumari A\" ✓
-
-### Step 4: ☐ Test responsiveness and features
-- Run: `start index.html`
-- Check mobile nav, form validation, animations
-- Verify no external dependencies
-
-### Step 5: ☐ Final completion
-- Update TODO all ✅
-- Provide demo command
-
-**Status**: Ready to proceed step-by-step. Add `profile.jpg` to see image.
-
+Network error fixed: Server must be running for fetch to succeed.

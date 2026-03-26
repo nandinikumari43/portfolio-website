@@ -53,21 +53,51 @@ window.addEventListener('load', () => {
     });
 });
 
-// Contact form validation
-document.getElementById('contact-form').addEventListener('submit', function(e) {
+
+// Contact form - Submit to SQLite database API
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    
+
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
     const message = document.getElementById('message').value.trim();
-    
-    if (name && email && message) {
-        alert('Thank you for your message, ' + name + '! I will get back to you soon.');
-        this.reset();
-    } else {
-        alert('Please fill in all fields.');
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+
+    if (!name || !email || !message) {
+        alert('Please fill all fields.');
+        return;
+    }
+
+    // Show loading
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            alert(`Thank you, ${name}! Your message has been saved to the database.`);
+            this.reset();
+        } else {
+            alert('Error: ' + (result.error || 'Failed to send message'));
+        }
+    } catch (error) {
+        console.error('Submit error:', error);
+        alert('Network error. Please try again.');
+    } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
     }
 });
+
+
 
 // Active nav link highlighting
 window.addEventListener('scroll', () => {
